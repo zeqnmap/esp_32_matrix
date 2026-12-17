@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATRIX LINK — MacBook</title>
+<style>
+:root{color-scheme:dark;--black:#030805;--panel:#07120b;--green:#63ff89;--light:#d9ffe0;--muted:#89af91;--line:#255131;--amber:#eeca7f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--light);font-family:var(--mono)}
+.shell{max-width:1280px;margin:auto;padding:0 40px 30px}
+header{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.13em}
+.brand{font-weight:bold;color:var(--green)}.brand span{color:var(--muted);font-weight:normal}.link{color:var(--muted);white-space:nowrap;letter-spacing:.04em}
+.dot{display:inline-block;width:7px;height:7px;background:var(--amber);margin-right:8px;vertical-align:1px}.live .dot{background:var(--green);box-shadow:0 0 12px var(--green)}
+.hero{position:relative;isolation:isolate;min-height:290px;display:grid;align-content:center;padding:35px 30px;margin:21px 0 26px;border:1px solid var(--line);overflow:hidden;background:#020c05}
+.hero canvas,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:'';background:linear-gradient(90deg,#030b06 0%,rgba(3,11,6,.96) 32%,rgba(3,11,6,.38) 66%,transparent),repeating-linear-gradient(0deg,#0004 0 1px,transparent 1px 4px);pointer-events:none}
+.hero-content{max-width:670px}.intro{font-size:11px;color:var(--green);letter-spacing:.21em;margin:0 0 11px}
+h1{font-size:clamp(43px,8.35vw,116px);letter-spacing:-.105em;line-height:.95;margin:0 0 17px;color:var(--light);white-space:nowrap;text-shadow:0 0 24px #2bff6054}
+h1 span{color:var(--green)}.spec{font-size:12px;line-height:1.55;color:#a8ccae;margin:0}.rainbox{position:absolute;right:13px;top:13px;border:1px solid var(--line);background:#031008dd;color:var(--muted);padding:7px 10px;font:11px var(--mono);cursor:pointer}
+.rainbox:hover,.rainbox:focus-visible{color:var(--green);border-color:var(--green)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 11px}.section-head h2{margin:0;font-size:13px;letter-spacing:.12em}.section-head time{font-size:11px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tile{min-width:0;min-height:121px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 17px;background:var(--panel)}
+.tile h3{margin:0;color:var(--muted);font-size:11px;letter-spacing:.09em;font-weight:normal}
+.value{font-size:clamp(23px,3.8vw,42px);line-height:1.06;font-weight:600;letter-spacing:-.065em;margin:7px 0 7px;display:block;color:var(--green)}
+.note{margin:0;font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.meter{height:3px;background:#163422;margin:10px 0 0;overflow:hidden}.meter span{display:block;width:0;height:100%;background:var(--green);transition:width .35s ease}
+.details{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin:12px 0}
+.detail{min-width:0;padding:14px 17px;border:1px solid var(--line);background:var(--panel)}
+.detail h2{font-size:11px;letter-spacing:.09em;margin:0 0 12px;color:var(--muted);font-weight:normal}
+.graph{height:38px;display:flex;gap:2px;align-items:flex-end;background:repeating-linear-gradient(0deg,transparent 0 8px,#173f24 9px 10px)}
+.graph i{height:var(--height);flex:1;background:linear-gradient(to top,#1a6335,var(--green));min-width:1px;max-width:13px}
+.graph-note{margin-top:7px}
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px}
+.io-grid span{color:var(--muted)}.io-grid b{font-weight:normal;text-align:right}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:4px 0;color:var(--muted);font-size:11px}
+.stale .value{color:var(--amber)}.stale .meter span{background:var(--amber)}
+@media(max-width:780px){.shell{padding:0 21px 20px}.hero{padding:35px 17px;min-height:250px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.shell{padding:0 12px 16px}.brand span{display:none}.hero{min-height:216px;margin-top:12px}.hero::after{background:linear-gradient(90deg,#030b06db,#030b0644)}.tile{padding:12px;min-height:102px}.details{grid-template-columns:1fr}.spec{max-width:260px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand">MATRIX LINK <span>/ MAC TELEMETRY</span></div><div id="link" class="link" role="status"><i class="dot"></i><span id="status">Ожидание ESP32</span></div></header>
+<section class="hero" aria-labelledby="title">
+<canvas id="rain" aria-hidden="true"></canvas>
+<button class="rainbox" id="toggle" type="button" aria-pressed="false">Пауза дождя</button>
+<div class="hero-content">
+<p class="intro">USB / ESP32 TERMINAL</p>
+<h1 id="title">THE <span>MATRIX</span></h1>
+<p class="spec" id="spec">Ожидание характеристик MacBook</p>
+</div>
+</section>
+<div class="section-head"><h2>СОСТОЯНИЕ MACBOOK</h2><time id="clock">--:--:--</time></div>
+<section class="tiles" aria-label="Показатели">
+  <article class="tile"><h3>БАТАРЕЯ</h3><span class="value" id="battery">—</span><p class="note" id="power">Источник питания</p><div class="meter" aria-hidden="true"><span id="batteryBar"></span></div></article>
+  <article class="tile"><h3>ЗАГРУЗКА CPU</h3><span class="value" id="cpu">—</span><p class="note" id="process">Загрузка процессора</p><div class="meter" aria-hidden="true"><span id="cpuBar"></span></div></article>
+  <article class="tile"><h3>ТЕМПЕРАТУРА CPU</h3><span class="value" id="temp">—</span><p class="note" id="gpuTemp">Температура GPU</p></article>
+  <article class="tile"><h3>ПАМЯТЬ</h3><span class="value" id="ram">—</span><p class="note" id="ramDetail">Использовано</p><div class="meter" aria-hidden="true"><span id="ramBar"></span></div></article>
+  <article class="tile"><h3>VPN</h3><span class="value" id="vpn">—</span><p class="note" id="vpnDetail">Состояние по данным macOS</p></article>
+  <article class="tile"><h3>ЗАГРУЗКА GPU</h3><span class="value" id="gpu">—</span><p class="note" id="watts">Мощность MacBook</p><div class="meter" aria-hidden="true"><span id="gpuBar"></span></div></article>
+</section>
+<section class="details" aria-label="Дополнительные показатели">
+  <div class="detail"><h2>ИСТОРИЯ ЗАГРУЗКИ CPU</h2><div class="graph" id="graph" role="img" aria-label="Ожидание замеров CPU"></div><p class="note graph-note" id="graphNote">Ожидание замеров</p></div>
+  <div class="detail"><h2>СЕТЬ И НАКОПИТЕЛЬ</h2><div class="io-grid"><span>Приём</span><b id="netIn">—</b><span>Передача</span><b id="netOut">—</b><span>Место на диске</span><b id="disk">—</b></div></div>
+</section>
+<footer><span id="esp">ESP32 / ожидание связи</span><span id="uptime">Время работы MacBook —</span></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const set = (id, value) => { byId(id).textContent = value; };
+const format = (number, unit = "") => number == null ? "—" : number + unit;
+const bar = (id, percent) => { byId(id).style.width = Math.max(0, Math.min(100, percent || 0)) + "%"; };
+const speed = bytes => bytes == null ? "—" : bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " МиБ/с" : Math.round(bytes / 1024) + " КиБ/с";
+let sampleID;
+let history = [];
+function render(data) {
+  set("spec", [data.modelName, data.chip, format(data.cores, " ядер"), format(data.ramTotal, " ГБ"), "macOS " + data.macos].join(" / "));
+  set("clock", data.clock); byId("clock").dateTime = data.time;
+  set("battery", format(data.battery, "%")); bar("batteryBar", data.battery);
+  const power = {CHARGING:"Заряжается", "AC POWER":"От адаптера", "ON BATTERY":"От батареи"};
+  set("power", [power[data.powerState], data.cycles == null ? null : "циклов " + data.cycles].filter(Boolean).join(" • "));
+  set("cpu", format(data.cpu, "%")); bar("cpuBar", data.cpu);
+  set("process", data.cores + " ядер / средняя нагрузка");
+  set("temp", format(data.cpuTemp, " °C")); set("gpuTemp", "GPU " + format(data.gpuTemp, " °C"));
+  set("ram", format(data.ramPercent, "%")); bar("ramBar", data.ramPercent);
+  set("ramDetail", format(data.ramUsed) + " из " + format(data.ramTotal, " ГБ"));
+  set("vpn", {on:"ВКЛ", off:"ВЫКЛ", tunnel:"ТУННЕЛЬ"}[data.vpn] || "—");
+  set("vpnDetail", data.vpnName || (data.vpn === "tunnel" ? "Активный интерфейс / служба неизвестна" : "Статус по данным macOS"));
+  set("gpu", format(data.gpu, "%")); bar("gpuBar", data.gpu);
+  set("watts", "Мощность MacBook " + format(data.watts, " Вт"));
+  set("netIn", speed(data.netIn)); set("netOut", speed(data.netOut)); set("disk", format(data.diskFree, " ГБ свободно"));
+  set("esp", data.esp.chip + " / " + (data.esp.screen || "USB") + " / пакет " + data.esp.seq);
+  set("uptime", data.uptime == null ? "Время работы —" : "Время работы " + Math.floor(data.uptime / 3600) + " ч " + Math.floor(data.uptime / 60 % 60) + " мин");
+  if (data.sample !== sampleID && data.cpu != null) {
+    sampleID = data.sample;
+    history.push(data.cpu); history = history.slice(-48);
+    const graph = byId("graph");
+    graph.replaceChildren(...history.map(value => {
+      const column = document.createElement("i");
+      column.style.setProperty("--height", Math.max(3, Math.min(100, value)) + "%");
+      column.title = value + "%"; return column;
+    }));
+    graph.setAttribute("aria-label", "Загрузка CPU, последние замеры " + history.join(", ") + " процентов");
+    set("graphNote", "Текущий " + data.cpu + "% • пик " + Math.max(...history) + "%");
+  }
+}
+async function refresh() {
+  let live = false;
+  try {
+    const response = await fetch("/api/status", {cache:"no-store", signal:AbortSignal.timeout(3500)});
+    if (!response.ok) throw new Error(response.status);
+    const state = await response.json();
+    if (state.telemetry) render(state.telemetry);
+    live = state.live;
+    set("status", live ? "ESP32 В СЕТИ" : state.telemetry ? "СИГНАЛ ПОТЕРЯН" : "Ожидание ESP32");
+  } catch {
+    set("status", "СВЯЗЬ ПРЕРВАНА");
+  } finally {
+    byId("link").classList.toggle("live", live);
+    document.body.classList.toggle("stale", !live);
+    setTimeout(refresh, 1800);
+  }
+}
+refresh();
+const canvas = byId("rain"), context = canvas.getContext("2d");
+const characters = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾗﾘﾙﾚﾛﾜ0123456789";
+const step = 15;
+let width, height, drops, timer;
+function resize() {
+  width = canvas.clientWidth; height = canvas.clientHeight;
+  const scale = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = width * scale; canvas.height = height * scale;
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+  context.font = "14px ui-monospace, monospace";
+  drops = Array.from({length:Math.ceil(width / step)}, () => ({
+    row: Math.random() * height / step, velocity: .32 + Math.random() * 1.24, tail: 5 + Math.random() * 15, offset: Math.random() * 100 | 0
+  }));
+  draw(false);
+}
+function draw(advance = true) {
+  context.fillStyle = "#020c05"; context.fillRect(0, 0, width, height);
+  drops.forEach((drop, column) => {
+    const row = Math.floor(drop.row), x = column * step;
+    for (let distance = 0; distance < drop.tail; distance++) {
+      const y = (row - distance) * step;
+      if (y < 0 || y > height + step) continue;
+      const intensity = Math.pow(1 - distance / drop.tail, 1.4);
+      context.fillStyle = distance === 0 ? "#cbffcf" : "rgba(45,241,92," + intensity * .72 + ")";
+      context.fillText(characters[(row + distance * 19 + drop.offset) % characters.length], x, y);
+    }
+    if (advance) {
+      drop.row += drop.velocity;
+      if (drop.row * step > height + drop.tail * step) drop.row = Math.random() * -13;
+    }
+  });
+}
+function pause(paused) {
+  clearInterval(timer);
+  if (!paused) timer = setInterval(draw, 67);
+  byId("toggle").setAttribute("aria-pressed", paused);
+  set("toggle", paused ? "Включить дождь" : "Пауза дождя");
+}
+byId("toggle").addEventListener("click", () => pause(byId("toggle").getAttribute("aria-pressed") !== "true"));
+new ResizeObserver(resize).observe(canvas);
+resize(); pause(matchMedia("(prefers-reduced-motion: reduce)").matches);
+</script>
+</body>
+</html>
